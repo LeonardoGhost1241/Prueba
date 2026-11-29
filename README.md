@@ -96,3 +96,75 @@ public class Main {
 
 ```
 
+
+
+### Ejercicio 2 ()
+EJERCICIO 2 – Folios faltantes y duplicados
+Escribe una función que reciba una lista de folios que deberían ir del 1 al N y regrese cuáles faltan y cuáles están duplicados. Ejemplo: lista [1, 2, 4, 4, 7, 5] con N = 8.
+En el README comenta brevemente: ¿tu solución funcionaría bien con 10 millones de folios? ¿Por qué?
+
+
+Explicacion:
+
+- El primer for recorre toda la lista y se registra cada folio si no existe
+- El segundo for pregunta si cada numero existe como llave, si no esta, lo agrega a la lista de faltantes 
+- El ultimo for itera sobre los valores duplicados que sean mayores a uno y los agrega a duplicados 
+
+
+```
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        List<Integer> folios = List.of(1, 2, 4, 4, 7, 5);
+        Map<String, List<Integer>> map = analizar(folios, 8);
+
+        System.out.println("faltantes:  " + map.get("faltantes"));
+        System.out.println("Duplicados: " + map.get("duplicados"));
+    }
+
+    public static Map<String, List<Integer>> analizar(List<Integer> folios, int n) {
+        //veces que aparece cada folio
+        Map<Integer, Integer> conteo = new HashMap<>();
+        for (int folio : folios) {
+            if (conteo.containsKey(folio)) {
+                int actual = conteo.get(folio);
+                conteo.put(folio, actual + 1);
+            } else {
+                conteo.put(folio, 1);
+            }
+        }
+
+        //numeros de 1..n que no estan en el mapa
+        ArrayList<Integer> faltantes = new ArrayList<>();
+        for (int i = 1; i <= n; i++) {
+            if (!conteo.containsKey(i)) {
+                faltantes.add(i);
+            }
+        }
+
+        //contar duplicados
+        List<Integer> duplicados = new ArrayList<>();
+        for (Map.Entry<Integer, Integer> e : conteo.entrySet()) {
+            if (e.getValue() > 1) {
+                duplicados.add(e.getKey());
+            }
+        }
+
+ 
+        Map<String, List<Integer>> resultado = new HashMap<>();
+        resultado.put("faltantes", faltantes);
+        resultado.put("duplicados", duplicados);
+        return resultado;
+    }
+}
+
+```
+
+¿tu solución funcionaría bien con 10 millones de folios? ¿Por qué?
+
+Si, funcionaria, por que la complejidad del codio es de O(M+N+L) 
+
+
+
+
